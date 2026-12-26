@@ -1,5 +1,7 @@
 # Card pre-approval
 
+**Live demo: https://d2n8xwunmzkk70.cloudfront.net**
+
 A web app that tells a person which credit cards they are pre-approved for, at what limit, and why. The front end is
 React and TypeScript. The service is Go. On AWS it runs on Lambda, API Gateway, DynamoDB, S3 and CloudFront.
 
@@ -114,9 +116,11 @@ npm --prefix web run e2e
 You also need the [AWS CLI](https://aws.amazon.com/cli/), version 2.32 or newer, and an AWS account.
 
 ```
-aws login
+aws login --region us-east-2
 node scripts/aws.mjs deploy
 ```
+
+It uses the Ohio region, `us-east-2`. For another one, set `AWS_REGION` first and change it in `.github/workflows/ci.yml`.
 
 The first run takes about 5 minutes and ends with the app's address. Then:
 

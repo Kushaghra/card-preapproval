@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pipx run cfn-lint -r ca-central-1 -- infra/*.yaml
+      - run: pipx run cfn-lint -r us-east-2 -- infra/*.yaml
 
   release:
     # Runs once "node scripts/aws.mjs connect-github" has been set up.
@@ -69,5 +69,5 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ca-central-1
+          aws-region: us-east-2
       - run: node scripts/aws.mjs release

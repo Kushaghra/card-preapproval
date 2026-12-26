@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 process.chdir(join(dirname(fileURLToPath(import.meta.url)), ".."));
 
-const region = process.env.AWS_REGION ?? "ca-central-1";
+const region = process.env.AWS_REGION ?? "us-east-2";
 const stack = process.env.STACK_NAME ?? "card-preapproval";
 const githubStack = `${stack}-github`;
 const zip = "build/lambda.zip";
