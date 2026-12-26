@@ -1,0 +1,64 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Lets GitHub Actions release new code for the card pre-approval demo without a stored AWS key. It can change the code and the site, and nothing else.
+
+Parameters:
+  Subject:
+    Type: String
+    Description: The exact subject GitHub puts in its token for this repository's main branch
+  FunctionArn: { Type: String }
+  WebBucketName: { Type: String }
+  DistributionId: { Type: String }
+  AppStackName: { Type: String }
+  CreateProvider:
+    Type: String
+    AllowedValues: ["yes", "no"]
+    Description: An AWS account can hold only one GitHub identity provider. Say no if it already has one.
+
+Conditions:
+  NeedsProvider: !Equals [!Ref CreateProvider, "yes"]
+
+Resources:
+  Provider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: NeedsProvider
+    # Other projects may come to rely on it.
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref Subject
+      Policies:
+        - PolicyName: release
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${AppStackName}/*
+              - Effect: Allow
+                Action: [lambda:UpdateFunctionCode, lambda:GetFunction, lambda:GetFunctionConfiguration]
+                Resource: !Ref FunctionArn
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${WebBucketName}/*
+              - Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}
+
+Outputs:
+  RoleArn: { Value: !GetAtt Role.Arn }

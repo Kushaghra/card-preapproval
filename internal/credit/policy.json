@@ -1,0 +1,56 @@
+{
+  "version": "2026-12-1",
+  "maxDebtRatioBps": 4200,
+  "newCardPaymentBps": 300,
+  "offerValidDays": 30,
+  "cards": [
+    {
+      "id": "travel",
+      "name": "Alder Travel",
+      "summary": "2 points per dollar on travel and dining",
+      "annualFee": 120,
+      "interestRateBps": 2099,
+      "deposit": 0,
+      "minScore": 720,
+      "minIncome": 60000,
+      "minHistoryMonths": 24,
+      "maxMissedPayments": 0,
+      "maxRecentInquiries": 4,
+      "minLimit": 5000,
+      "maxLimit": 20000,
+      "incomeShareBps": 2000
+    },
+    {
+      "id": "everyday",
+      "name": "Alder Everyday",
+      "summary": "1.5% cash back on everything",
+      "annualFee": 0,
+      "interestRateBps": 2199,
+      "deposit": 0,
+      "minScore": 650,
+      "minIncome": 20000,
+      "minHistoryMonths": 12,
+      "maxMissedPayments": 1,
+      "maxRecentInquiries": 6,
+      "minLimit": 1000,
+      "maxLimit": 10000,
+      "incomeShareBps": 1500
+    },
+    {
+      "id": "secured",
+      "name": "Alder Secured",
+      "summary": "Builds credit history, backed by a refundable deposit",
+      "annualFee": 0,
+      "interestRateBps": 2199,
+      "deposit": 200,
+      "minScore": 0,
+      "minIncome": 6000,
+      "minHistoryMonths": 0,
+      "maxMissedPayments": 6,
+      "maxRecentInquiries": 12,
+      "minLimit": 300,
+      "maxLimit": 1500,
+      "incomeShareBps": 1000
+    }
+  ]
+}
